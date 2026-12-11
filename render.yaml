@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: utsavpass-event-booking
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix backend --include=dev && npm install --prefix frontend --include=dev && npm run build
+    startCommand: NODE_ENV=production npm --prefix backend start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: ./data/database.sqlite

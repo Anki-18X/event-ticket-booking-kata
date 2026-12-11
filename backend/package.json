@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "RESTful backend API for Event Ticket Booking System (TDD Kata)",
   "main": "dist/server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",

@@ -100,6 +100,14 @@ npm run dev       # Starts Vite SPA on http://localhost:5173
 
 ---
 
+## One-Click Cloud Deployment (Render)
+This repository includes a [`render.yaml`](./render.yaml) Blueprint that serves both the compiled React SPA and the Express + SQLite API from a single URL:
+1. Sign in to [Render](https://dashboard.render.com/) with your GitHub account.
+2. Click **New + → Blueprint** and select `Anki-18X/event-ticket-booking-kata`.
+3. Click **Apply** — Render installs dependencies, builds both apps, configures `JWT_SECRET`, and exposes your public HTTPS URL.
+
+---
+
 ## Running Tests & Coverage
 
 ### Backend Tests

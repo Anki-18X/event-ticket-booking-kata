@@ -1,5 +1,7 @@
 import cors from 'cors';
 import express from 'express';
+import fs from 'node:fs';
+import path from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { env } from './config/env';
 import { createDatabase } from './db/database';
@@ -48,6 +50,20 @@ export function createApp(dbPath: string = env.dbPath): AppInstance {
     createEventRouter(eventService, bookingService, authenticate)
   );
   app.use('/api/bookings', createBookingRouter(bookingService, authenticate));
+
+  const shouldServeStatic =
+    process.env.NODE_ENV === 'production' ||
+    process.env.SERVE_FRONTEND === 'true';
+  const frontendDistDir = path.resolve(__dirname, '../../frontend/dist');
+  const frontendIndexFile = path.join(frontendDistDir, 'index.html');
+
+  if (shouldServeStatic && fs.existsSync(frontendIndexFile)) {
+    app.use(express.static(frontendDistDir));
+    app.get(/^(?!\/api).*/, (_req, res) => {
+      res.sendFile(frontendIndexFile);
+    });
+  }
+
   app.use(errorHandler);
 
   return { app, db };
