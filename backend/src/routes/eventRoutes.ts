@@ -1,15 +1,8 @@
 import { type RequestHandler, Router } from 'express';
 import { requireAdmin } from '../middleware/authMiddleware';
 import type { EventService } from '../services/eventService';
-import { type AuthenticatedRequest, ValidationError } from '../types';
-
-function parseIdParam(rawId: string | string[] | undefined): number {
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id < 1) {
-    throw new ValidationError('Invalid event ID');
-  }
-  return id;
-}
+import type { AuthenticatedRequest } from '../types';
+import { parseIdParam } from '../utils/validation';
 
 export function createEventRouter(
   eventService: EventService,
@@ -54,7 +47,7 @@ export function createEventRouter(
 
   router.put('/:id', requireAdmin, (req, res, next) => {
     try {
-      const id = parseIdParam(req.params.id);
+      const id = parseIdParam(req.params.id, 'event');
       const event = eventService.updateEvent(id, req.body ?? {});
       res.status(200).json({ event });
     } catch (error) {
@@ -64,7 +57,7 @@ export function createEventRouter(
 
   router.delete('/:id', requireAdmin, (req, res, next) => {
     try {
-      const id = parseIdParam(req.params.id);
+      const id = parseIdParam(req.params.id, 'event');
       eventService.deleteEvent(id);
       res.status(200).json({ message: 'Event deleted successfully' });
     } catch (error) {

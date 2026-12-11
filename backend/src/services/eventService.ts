@@ -12,7 +12,8 @@ import {
   requireNonEmptyString,
   requireNonNegativeInt,
   requireNonNegativeNumber,
-  requireValidIsoDate
+  requireValidIsoDate,
+  roundCurrency
 } from '../utils/validation';
 
 export interface CreateEventInput {
@@ -50,10 +51,7 @@ export class EventService {
       'Seats available'
     );
 
-    const existing = this.eventRepository.findByEventCodeIgnoreCase(eventCode);
-    if (existing) {
-      throw new ConflictError(`Event code "${eventCode}" already exists`);
-    }
+    this.assertUniqueEventCode(eventCode);
 
     return this.eventRepository.create({
       eventCode,
@@ -61,9 +59,16 @@ export class EventService {
       venue,
       category,
       dateTime,
-      ticketPrice: Math.round(ticketPrice * 100) / 100,
+      ticketPrice: roundCurrency(ticketPrice),
       seatsAvailable
     });
+  }
+
+  private assertUniqueEventCode(eventCode: string, excludeEventId?: number): void {
+    const owner = this.eventRepository.findByEventCodeIgnoreCase(eventCode);
+    if (owner && owner.id !== excludeEventId) {
+      throw new ConflictError(`Event code "${eventCode}" already exists`);
+    }
   }
 
   listUpcomingEvents(includePast = false): EventRecord[] {
@@ -150,17 +155,14 @@ export class EventService {
         : existing.dateTime;
     const ticketPrice =
       input.ticketPrice !== undefined
-        ? Math.round(requireNonNegativeNumber(input.ticketPrice, 'Ticket price') * 100) / 100
+        ? roundCurrency(requireNonNegativeNumber(input.ticketPrice, 'Ticket price'))
         : existing.ticketPrice;
     const seatsAvailable =
       input.seatsAvailable !== undefined
         ? requireNonNegativeInt(input.seatsAvailable, 'Seats available')
         : existing.seatsAvailable;
 
-    const codeOwner = this.eventRepository.findByEventCodeIgnoreCase(eventCode);
-    if (codeOwner && codeOwner.id !== id) {
-      throw new ConflictError(`Event code "${eventCode}" already exists`);
-    }
+    this.assertUniqueEventCode(eventCode, id);
 
     const updated = this.eventRepository.update(id, {
       eventCode,

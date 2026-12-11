@@ -48,3 +48,18 @@ export function requireValidIsoDate(value: unknown, fieldName: string): string {
   }
   return parsed.toISOString();
 }
+
+export function parseIdParam(
+  rawId: string | string[] | undefined,
+  entityName = 'resource'
+): number {
+  const id = Number(rawId);
+  if (!Number.isInteger(id) || id < 1) {
+    throw new ValidationError(`Invalid ${entityName} ID`);
+  }
+  return id;
+}
+
+export function roundCurrency(amount: number): number {
+  return Math.round(amount * 100) / 100;
+}
