@@ -148,6 +148,7 @@ describe('StagePass Frontend SPA', () => {
     await waitFor(() => {
       expect(screen.getByText('Symphony Live')).toBeInTheDocument();
     });
+    expect(screen.getByText(/₹50/)).toBeInTheDocument();
 
     const bookButtons = screen.getAllByRole('button', {
       name: /^(book|sold out|event started)$/i
@@ -246,6 +247,7 @@ describe('StagePass Frontend SPA', () => {
     await waitFor(() => {
       expect(screen.getByText('Symphony Live')).toBeInTheDocument();
     });
+    expect(screen.getByText(/₹100/)).toBeInTheDocument();
 
     const cancelButtons = screen.getAllByRole('button', { name: /cancel booking/i });
     expect(cancelButtons).toHaveLength(1);
