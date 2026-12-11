@@ -67,7 +67,14 @@ git clone https://github.com/Anki-18X/event-ticket-booking-kata.git
 cd event-ticket-booking-kata
 ```
 
-### 2. Backend Setup
+### Quick Start (Single Command from Root / VS Code)
+```bash
+npm run setup   # Copies .env files and installs dependencies for backend & frontend
+npm run dev     # Starts both backend (http://localhost:4000) and frontend (http://localhost:5173)
+```
+*(In VS Code, you can also run **Terminal → Run Task → Start StagePass (Backend + Frontend)**.)*
+
+### 2. Backend Setup (Manual)
 ```bash
 cd backend
 cp .env.example .env
