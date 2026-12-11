@@ -10,8 +10,7 @@ import {
   type User,
   ValidationError
 } from '../types';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { requireNonEmptyString, requireValidEmail } from '../utils/validation';
 
 export interface AuthResponse {
   token: string;
@@ -29,17 +28,10 @@ export class AuthService {
     email?: unknown;
     password?: unknown;
   }): Promise<AuthResponse> {
-    const name = typeof input.name === 'string' ? input.name.trim() : '';
-    const email =
-      typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
+    const name = requireNonEmptyString(input.name, 'Name');
+    const email = requireValidEmail(input.email);
     const password = typeof input.password === 'string' ? input.password : '';
 
-    if (!name) {
-      throw new ValidationError('Name is required');
-    }
-    if (!email || !EMAIL_REGEX.test(email)) {
-      throw new ValidationError('A valid email address is required');
-    }
     if (password.length < 6) {
       throw new ValidationError('Password must be at least 6 characters long');
     }

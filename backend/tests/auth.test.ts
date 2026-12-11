@@ -6,14 +6,16 @@ import { createTempDbPath } from './helpers/testDb';
 describe('Auth API (/api/auth)', () => {
   let cleanup: () => void;
   let app: ReturnType<typeof createApp>['app'];
+  let db: ReturnType<typeof createApp>['db'];
 
   beforeEach(() => {
     const tempDb = createTempDbPath('auth-test');
     cleanup = tempDb.cleanup;
-    ({ app } = createApp(tempDb.dbPath));
+    ({ app, db } = createApp(tempDb.dbPath));
   });
 
   afterEach(() => {
+    db.close();
     cleanup();
   });
 
