@@ -59,7 +59,9 @@ describe('StagePass Frontend SPA', () => {
     await user.click(screen.getByRole('button', { name: /create account/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/upcoming events/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /upcoming events/i })
+      ).toBeInTheDocument();
     });
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/auth/register'),
@@ -147,7 +149,9 @@ describe('StagePass Frontend SPA', () => {
       expect(screen.getByText('Symphony Live')).toBeInTheDocument();
     });
 
-    const bookButtons = screen.getAllByRole('button', { name: /book|sold out|started/i });
+    const bookButtons = screen.getAllByRole('button', {
+      name: /^(book|sold out|event started)$/i
+    });
     expect(bookButtons[0]).toBeEnabled();
     expect(bookButtons[1]).toBeDisabled();
     expect(bookButtons[2]).toBeDisabled();
@@ -317,5 +321,65 @@ describe('StagePass Frontend SPA', () => {
       );
     });
     expect(screen.getByText('Tech Expo')).toBeInTheDocument();
+  });
+
+  it('searches and filters upcoming events by name and category', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem('stagepass_token', 'user-jwt');
+    localStorage.setItem(
+      'stagepass_user',
+      JSON.stringify({
+        id: 2,
+        name: 'Alex',
+        email: 'alex@example.com',
+        role: 'user',
+        createdAt: futureDate
+      })
+    );
+
+    const fetchMock = mockFetchSequence([
+      { body: { events: [] } },
+      {
+        body: {
+          events: [
+            {
+              id: 30,
+              eventCode: 'CONF-30',
+              name: 'React Summit',
+              venue: 'Tech Center',
+              category: 'conference',
+              dateTime: futureDate,
+              ticketPrice: 99,
+              seatsAvailable: 40,
+              createdAt: futureDate,
+              updatedAt: futureDate
+            }
+          ]
+        }
+      }
+    ]);
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('heading', { name: /upcoming events/i })
+      ).toBeInTheDocument();
+    });
+
+    await user.type(screen.getByLabelText(/search by event name/i), 'React');
+    await user.selectOptions(
+      screen.getByLabelText(/filter by category/i),
+      'conference'
+    );
+    await user.click(screen.getByRole('button', { name: /search & filter/i }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        expect.stringContaining('/events/search?name=React&category=conference'),
+        expect.anything()
+      );
+    });
+    expect(screen.getByText('React Summit')).toBeInTheDocument();
   });
 });
