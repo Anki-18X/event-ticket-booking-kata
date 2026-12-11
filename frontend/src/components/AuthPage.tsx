@@ -1,4 +1,4 @@
-import { Sparkles, Ticket } from 'lucide-react';
+import { MapPin, Sparkles, Ticket } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { ErrorBanner } from './ErrorBanner';
@@ -42,33 +42,51 @@ export function AuthPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 px-4 py-12">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 shadow-2xl md:grid-cols-2">
-        <div className="flex flex-col justify-between bg-gradient-to-br from-indigo-600 to-violet-700 p-8 text-white">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur">
+    <div className="flex min-h-screen items-center justify-center bg-[#FAF7F2] px-4 py-10">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl shadow-stone-900/10 md:grid-cols-12">
+        <div className="relative flex flex-col justify-between overflow-hidden bg-indigo-950 bg-gradient-to-br from-indigo-950 via-rose-900 to-rose-700 p-8 text-white md:col-span-6 md:p-10">
+          <div className="rangoli-grid pointer-events-none absolute inset-0 opacity-60" />
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-400/15 px-3.5 py-1 text-xs font-semibold text-amber-200 backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" />
-              StagePass Ticketing
+              UtsavPass • India Edition
             </div>
-            <h2 className="mt-6 text-3xl font-bold leading-tight">
-              Reserve your front-row seat in seconds.
+
+            <h2 className="font-display mt-6 text-3xl font-bold leading-snug sm:text-4xl">
+              Your front-row pass to India&apos;s finest live stages.
             </h2>
-            <p className="mt-3 text-sm text-indigo-100/90">
-              Browse concerts, tech conferences, championship sports, and live
-              theatre with instant seat confirmation and hassle-free cancellation.
+
+            <p className="mt-4 text-sm leading-relaxed text-rose-100/90">
+              From Sufi nights at NCPA Mumbai and stadium thrillers in Bengaluru
+              to theatre classics in New Delhi — reserve confirmed seats in ₹
+              with instant booking and effortless cancellation.
             </p>
+
+            <div className="mt-6 flex flex-wrap gap-2 text-xs text-amber-100/90">
+              {['Mumbai', 'Bengaluru', 'New Delhi', 'Hyderabad', 'Jaipur'].map(
+                (city) => (
+                  <span
+                    key={city}
+                    className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 backdrop-blur"
+                  >
+                    <MapPin className="h-3 w-3 text-amber-300" />
+                    {city}
+                  </span>
+                )
+              )}
+            </div>
           </div>
 
-          <div className="mt-8 space-y-3 rounded-xl bg-slate-950/25 p-4 text-xs">
-            <p className="font-semibold uppercase tracking-wider text-indigo-100">
-              Quick Demo Access
+          <div className="relative z-10 mt-8 space-y-3 rounded-2xl border border-white/15 bg-black/30 p-4 text-xs backdrop-blur-sm">
+            <p className="font-bold uppercase tracking-wider text-amber-200">
+              Instant Demo Access
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               <button
                 type="button"
                 disabled={loading}
                 onClick={() => quickLogin('user@eventbook.com', 'User@123')}
-                className="rounded-lg bg-white/20 px-3 py-1.5 font-medium text-white transition hover:bg-white/30"
+                className="rounded-xl bg-white px-3.5 py-2 font-semibold text-stone-900 shadow-sm transition hover:bg-amber-50"
               >
                 Demo Customer
               </button>
@@ -76,7 +94,7 @@ export function AuthPage() {
                 type="button"
                 disabled={loading}
                 onClick={() => quickLogin('admin@eventbook.com', 'Admin@123')}
-                className="rounded-lg bg-amber-400/25 px-3 py-1.5 font-medium text-amber-100 transition hover:bg-amber-400/35"
+                className="rounded-xl border border-amber-300/60 bg-amber-400/20 px-3.5 py-2 font-semibold text-amber-100 transition hover:bg-amber-400/30"
               >
                 Demo Admin
               </button>
@@ -84,17 +102,22 @@ export function AuthPage() {
           </div>
         </div>
 
-        <div className="p-8">
-          <div className="flex items-center gap-2 text-indigo-400">
+        <div className="flex flex-col justify-center p-8 md:col-span-6 md:p-10">
+          <div className="flex items-center gap-2 text-rose-600">
             <Ticket className="h-5 w-5" />
-            <span className="text-sm font-semibold uppercase tracking-wider">
-              {mode === 'login' ? 'Welcome back' : 'Join StagePass'}
+            <span className="text-xs font-bold uppercase tracking-widest">
+              {mode === 'login' ? 'Namaste • Welcome back' : 'Join UtsavPass'}
             </span>
           </div>
 
-          <h1 className="mt-2 text-2xl font-bold text-white">
+          <h1 className="font-display mt-2 text-3xl font-bold text-stone-900">
             {mode === 'login' ? 'Sign In' : 'Create Account'}
           </h1>
+          <p className="mt-1 text-sm text-stone-500">
+            {mode === 'login'
+              ? 'Access your tickets, upcoming shows, and instant bookings.'
+              : 'Create a free account to book live events across India.'}
+          </p>
 
           <div className="mt-4">
             <ErrorBanner message={error} />
@@ -105,7 +128,7 @@ export function AuthPage() {
               <div>
                 <label
                   htmlFor="auth-name"
-                  className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider text-stone-600"
                 >
                   Full Name
                 </label>
@@ -115,8 +138,8 @@ export function AuthPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Alex Rivera"
-                  className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  placeholder="Aarav Sharma"
+                  className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20"
                 />
               </div>
             )}
@@ -124,7 +147,7 @@ export function AuthPage() {
             <div>
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+                className="block text-xs font-semibold uppercase tracking-wider text-stone-600"
               >
                 Email Address
               </label>
@@ -134,15 +157,15 @@ export function AuthPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                placeholder="aarav@example.in"
+                className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20"
               />
             </div>
 
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+                className="block text-xs font-semibold uppercase tracking-wider text-stone-600"
               >
                 Password
               </label>
@@ -154,14 +177,14 @@ export function AuthPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition hover:from-rose-500 hover:to-rose-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading
                 ? 'Please wait...'
@@ -171,17 +194,17 @@ export function AuthPage() {
             </button>
           </form>
 
-          <div className="mt-6 border-t border-slate-800 pt-4 text-center text-sm text-slate-400">
+          <div className="mt-6 border-t border-stone-200 pt-4 text-center text-sm text-stone-500">
             {mode === 'login' ? (
               <>
-                New to StagePass?{' '}
+                New to UtsavPass?{' '}
                 <button
                   type="button"
                   onClick={() => {
                     setMode('register');
                     setError(null);
                   }}
-                  className="font-semibold text-indigo-400 hover:text-indigo-300"
+                  className="font-bold text-rose-600 hover:text-rose-700"
                 >
                   Create an account
                 </button>
@@ -195,7 +218,7 @@ export function AuthPage() {
                     setMode('login');
                     setError(null);
                   }}
-                  className="font-semibold text-indigo-400 hover:text-indigo-300"
+                  className="font-bold text-rose-600 hover:text-rose-700"
                 >
                   Sign in instead
                 </button>

@@ -23,12 +23,12 @@ function AppShell() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-[#FAF7F2] text-stone-900">
       <Navbar activeTab={activeTab} onSelectTab={setActiveTab} />
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-slate-900 px-4 py-3 text-sm font-medium text-emerald-300 shadow-2xl">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm font-semibold text-emerald-800 shadow-2xl">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
           <span>{toast}</span>
         </div>
       )}

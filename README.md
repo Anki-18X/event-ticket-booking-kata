@@ -1,4 +1,4 @@
-# StagePass — Event Ticket Booking System (TDD Kata)
+# UtsavPass — Event Ticket Booking System (TDD Kata)
 
 A full-stack **Event Ticket Booking System** built from scratch using strict **Test-Driven Development (Red → Green → Refactor)**, clean layered architecture (SOLID principles), JWT authentication with role-based access control (RBAC), persistent file-backed SQLite storage, and a responsive React + Tailwind CSS single-page application.
 

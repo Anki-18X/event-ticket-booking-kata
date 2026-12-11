@@ -26,7 +26,7 @@ const INITIAL_FORM: EventFormState = {
   venue: '',
   category: 'concert',
   dateTime: '',
-  ticketPrice: '50',
+  ticketPrice: '999',
   seatsAvailable: '100'
 };
 
@@ -137,10 +137,10 @@ export function AdminPage({ onNotify }: AdminPageProps) {
   return (
     <section className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">
+        <h1 className="font-display text-2xl font-bold text-stone-900 sm:text-3xl">
           Admin Console
         </h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-stone-500">
           Create, edit, or delete events and replenish seat inventory.
         </p>
       </div>
@@ -149,10 +149,10 @@ export function AdminPage({ onNotify }: AdminPageProps) {
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 shadow-xl"
+        className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white">
+          <h2 className="text-lg font-bold text-stone-900">
             {editingId !== null ? 'Edit Event' : 'Create New Event'}
           </h2>
           {editingId !== null && (
@@ -162,7 +162,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
                 setEditingId(null);
                 setForm(INITIAL_FORM);
               }}
-              className="text-xs font-medium text-slate-400 hover:text-white"
+              className="text-xs font-semibold text-stone-500 hover:text-stone-900"
             >
               Cancel Edit
             </button>
@@ -173,7 +173,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
           <div>
             <label
               htmlFor="evt-code"
-              className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+              className="block text-xs font-semibold uppercase tracking-wider text-stone-500"
             >
               Event Code
             </label>
@@ -183,15 +183,15 @@ export function AdminPage({ onNotify }: AdminPageProps) {
               required
               value={form.eventCode}
               onChange={(e) => setForm({ ...form, eventCode: e.target.value })}
-              placeholder="CON-2027-01"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              placeholder="MUM-CON-2027"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="evt-name"
-              className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+              className="block text-xs font-semibold uppercase tracking-wider text-stone-500"
             >
               Event Name
             </label>
@@ -201,15 +201,15 @@ export function AdminPage({ onNotify }: AdminPageProps) {
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              placeholder="Summer Music Fest"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              placeholder="Sufi & Indie Fusion Night"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="evt-venue"
-              className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+              className="block text-xs font-semibold uppercase tracking-wider text-stone-500"
             >
               Venue
             </label>
@@ -219,15 +219,15 @@ export function AdminPage({ onNotify }: AdminPageProps) {
               required
               value={form.venue}
               onChange={(e) => setForm({ ...form, venue: e.target.value })}
-              placeholder="City Arena"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              placeholder="NCPA Mumbai"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="evt-category"
-              className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+              className="block text-xs font-semibold uppercase tracking-wider text-stone-500"
             >
               Category
             </label>
@@ -235,7 +235,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
               id="evt-category"
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:bg-white focus:outline-none"
             >
               <option value="concert">Concert</option>
               <option value="conference">Conference</option>
@@ -247,7 +247,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
           <div>
             <label
               htmlFor="evt-datetime"
-              className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+              className="block text-xs font-semibold uppercase tracking-wider text-stone-500"
             >
               Date & Time
             </label>
@@ -257,7 +257,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
               required
               value={form.dateTime}
               onChange={(e) => setForm({ ...form, dateTime: e.target.value })}
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -265,9 +265,9 @@ export function AdminPage({ onNotify }: AdminPageProps) {
             <div>
               <label
                 htmlFor="evt-price"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+                className="block text-xs font-semibold uppercase tracking-wider text-stone-500"
               >
-                Ticket Price ($)
+                Ticket Price (₹)
               </label>
               <input
                 id="evt-price"
@@ -279,14 +279,14 @@ export function AdminPage({ onNotify }: AdminPageProps) {
                 onChange={(e) =>
                   setForm({ ...form, ticketPrice: e.target.value })
                 }
-                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="evt-seats"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+                className="block text-xs font-semibold uppercase tracking-wider text-stone-500"
               >
                 Initial Seats
               </label>
@@ -299,7 +299,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
                 onChange={(e) =>
                   setForm({ ...form, seatsAvailable: e.target.value })
                 }
-                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -309,7 +309,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 hover:bg-indigo-500 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-rose-600/20 hover:bg-rose-700 disabled:opacity-50"
           >
             <PlusCircle className="h-4 w-4" />
             {saving
@@ -322,37 +322,37 @@ export function AdminPage({ onNotify }: AdminPageProps) {
       </form>
 
       <div className="space-y-3">
-        <h2 className="text-lg font-bold text-white">Manage Events</h2>
+        <h2 className="text-lg font-bold text-stone-900">Manage Events</h2>
         {events.length === 0 ? (
-          <p className="text-sm text-slate-400">No events found.</p>
+          <p className="text-sm text-stone-500">No events found.</p>
         ) : (
           <div className="space-y-3">
             {events.map((event) => (
               <div
                 key={event.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 lg:flex-row lg:items-center"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm lg:flex-row lg:items-center"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-xs text-slate-400">
+                    <span className="rounded border border-stone-200 bg-stone-50 px-2 py-0.5 font-mono text-xs text-stone-500">
                       {event.eventCode}
                     </span>
-                    <span className="text-xs capitalize text-indigo-400">
+                    <span className="text-xs font-semibold capitalize text-rose-600">
                       {event.category}
                     </span>
                   </div>
-                  <h3 className="mt-1 font-bold text-white">{event.name}</h3>
-                  <p className="text-xs text-slate-400">
+                  <h3 className="mt-1 font-bold text-stone-900">{event.name}</h3>
+                  <p className="text-xs text-stone-500">
                     {event.venue} • {formatEventDateTime(event.dateTime)} •{' '}
                     {formatCurrency(event.ticketPrice)} •{' '}
-                    <strong className="text-emerald-300">
+                    <strong className="text-emerald-700">
                       {event.seatsAvailable} seats
                     </strong>
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 p-1">
+                  <div className="flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 p-1">
                     <input
                       type="number"
                       min="1"
@@ -364,12 +364,12 @@ export function AdminPage({ onNotify }: AdminPageProps) {
                           [event.id]: e.target.value
                         })
                       }
-                      className="w-16 bg-transparent px-2 py-1 text-center text-xs text-white focus:outline-none"
+                      className="w-16 bg-transparent px-2 py-1 text-center text-xs font-semibold text-stone-900 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => handleAddSeats(event.id)}
-                      className="rounded-lg bg-emerald-600/20 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-600/30"
+                      className="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-200"
                     >
                       + Add Seats
                     </button>
@@ -378,7 +378,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
                   <button
                     type="button"
                     onClick={() => handleEdit(event)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800"
+                    className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                     Edit
@@ -387,7 +387,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
                   <button
                     type="button"
                     onClick={() => handleDelete(event.id, event.name)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
+                    className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete

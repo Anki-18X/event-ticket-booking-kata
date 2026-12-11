@@ -5,14 +5,14 @@ import { EventRepository } from '../repositories/eventRepository';
 import { UserRepository } from '../repositories/userRepository';
 import { createDatabase } from './database';
 
-function daysFromNowIso(days: number, hourUtc = 19): string {
+function daysFromNowIso(days: number, hourUtc = 13): string {
   const date = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
-  date.setUTCHours(hourUtc, 0, 0, 0);
+  date.setUTCHours(hourUtc, 30, 0, 0);
   return date.toISOString();
 }
 
 /**
- * Seeds default demo accounts and sample upcoming events if they do not already exist.
+ * Seeds default demo accounts and sample upcoming Indian events if they do not already exist.
  */
 export function seedDatabase(db: DatabaseSync): void {
   const userRepo = new UserRepository(db);
@@ -20,7 +20,7 @@ export function seedDatabase(db: DatabaseSync): void {
 
   if (!userRepo.findByEmail('admin@eventbook.com')) {
     userRepo.create({
-      name: 'StagePass Admin',
+      name: 'UtsavPass Admin',
       email: 'admin@eventbook.com',
       passwordHash: bcrypt.hashSync('Admin@123', 10),
       role: 'admin'
@@ -29,7 +29,7 @@ export function seedDatabase(db: DatabaseSync): void {
 
   if (!userRepo.findByEmail('user@eventbook.com')) {
     userRepo.create({
-      name: 'Alex Rivera',
+      name: 'Aarav Sharma',
       email: 'user@eventbook.com',
       passwordHash: bcrypt.hashSync('User@123', 10),
       role: 'user'
@@ -38,57 +38,57 @@ export function seedDatabase(db: DatabaseSync): void {
 
   const sampleEvents = [
     {
-      eventCode: 'CON-2027-NYE',
-      name: 'Midnight Neon Symphony',
-      venue: 'Grand Harmonic Hall',
+      eventCode: 'MUM-CON-01',
+      name: 'Sufi & Classical Symphony Night',
+      venue: 'NCPA Jamshed Bhabha Theatre, Mumbai',
       category: 'concert',
-      dateTime: daysFromNowIso(5, 20),
-      ticketPrice: 79.0,
+      dateTime: daysFromNowIso(5, 14),
+      ticketPrice: 1499,
       seatsAvailable: 140
     },
     {
-      eventCode: 'CONF-2027-AI',
-      name: 'Global Full-Stack & AI Summit',
-      venue: 'Metro Convention Center',
+      eventCode: 'BLR-CONF-02',
+      name: 'India Full-Stack & AI Summit',
+      venue: 'BIEC Convention Centre, Bengaluru',
       category: 'conference',
-      dateTime: daysFromNowIso(12, 9),
-      ticketPrice: 199.0,
+      dateTime: daysFromNowIso(12, 4),
+      ticketPrice: 2999,
       seatsAvailable: 320
     },
     {
-      eventCode: 'SPT-2027-FIN',
-      name: 'Premier League Championship Final',
-      venue: 'National Arena Stadium',
+      eventCode: 'BLR-SPT-03',
+      name: 'T20 Premier Derby Clash',
+      venue: 'M. Chinnaswamy Stadium, Bengaluru',
       category: 'sports',
-      dateTime: daysFromNowIso(18, 17),
-      ticketPrice: 125.5,
+      dateTime: daysFromNowIso(18, 14),
+      ticketPrice: 2499,
       seatsAvailable: 48
     },
     {
-      eventCode: 'THT-2027-HAM',
-      name: 'The Glass Citadel (Live Theatre)',
-      venue: 'Royal Lyric Theatre',
+      eventCode: 'DEL-THT-04',
+      name: 'Mughal-e-Azam: The Grand Musical',
+      venue: 'Siri Fort Auditorium, New Delhi',
       category: 'theatre',
-      dateTime: daysFromNowIso(24, 19),
-      ticketPrice: 65.0,
+      dateTime: daysFromNowIso(24, 13),
+      ticketPrice: 1299,
       seatsAvailable: 15
     },
     {
-      eventCode: 'CON-2027-SOLDOUT',
-      name: 'Indie Acoustics Underground',
-      venue: 'Velvet Basement Club',
+      eventCode: 'JAI-CON-05',
+      name: 'Jaipur Indie Acoustic Unplugged',
+      venue: 'Jawahar Kala Kendra, Jaipur',
       category: 'concert',
-      dateTime: daysFromNowIso(9, 21),
-      ticketPrice: 42.0,
+      dateTime: daysFromNowIso(9, 13),
+      ticketPrice: 799,
       seatsAvailable: 0
     },
     {
-      eventCode: 'CONF-2027-TDD',
-      name: 'Clean Code & TDD Architecture Workshop',
-      venue: 'Software Craftsmanship Hub',
+      eventCode: 'HYD-CONF-06',
+      name: 'Clean Code & TDD Craftsmanship Workshop',
+      venue: 'T-Hub Phase 2, Hyderabad',
       category: 'conference',
-      dateTime: daysFromNowIso(30, 10),
-      ticketPrice: 89.0,
+      dateTime: daysFromNowIso(30, 5),
+      ticketPrice: 999,
       seatsAvailable: 75
     }
   ];
