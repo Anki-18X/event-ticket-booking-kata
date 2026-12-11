@@ -1,6 +1,8 @@
 import { Minus, Plus, X } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import type { EventItem } from '../types';
+import { formatCurrency } from '../utils/formatters';
+import { ErrorBanner } from './ErrorBanner';
 
 interface BookingModalProps {
   event: EventItem;
@@ -13,7 +15,7 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const totalPrice = (event.ticketPrice * tickets).toFixed(2);
+  const totalPrice = formatCurrency(event.ticketPrice * tickets);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -61,14 +63,9 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
           </button>
         </div>
 
-        {error && (
-          <div
-            role="alert"
-            className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-sm text-rose-300"
-          >
-            {error}
-          </div>
-        )}
+        <div className="mt-4">
+          <ErrorBanner message={error} />
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5">
           <div>
@@ -112,7 +109,7 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
           <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
             <span className="text-sm text-slate-400">Total Amount</span>
             <span className="text-xl font-bold text-emerald-400">
-              ${totalPrice}
+              {totalPrice}
             </span>
           </div>
 

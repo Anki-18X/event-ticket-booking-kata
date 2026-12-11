@@ -1,6 +1,7 @@
 import { Sparkles, Ticket } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { ErrorBanner } from './ErrorBanner';
 
 export function AuthPage() {
   const { login, register } = useAuth();
@@ -95,14 +96,9 @@ export function AuthPage() {
             {mode === 'login' ? 'Sign In' : 'Create Account'}
           </h1>
 
-          {error && (
-            <div
-              role="alert"
-              className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-300"
-            >
-              {error}
-            </div>
-          )}
+          <div className="mt-4">
+            <ErrorBanner message={error} />
+          </div>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             {mode === 'register' && (

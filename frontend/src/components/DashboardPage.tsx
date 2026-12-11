@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import type { EventItem, EventSearchParams } from '../types';
 import { BookingModal } from './BookingModal';
+import { ErrorBanner } from './ErrorBanner';
 import { EventCard } from './EventCard';
 
 interface DashboardPageProps {
@@ -193,14 +194,7 @@ export function DashboardPage({ onNotify }: DashboardPageProps) {
         </div>
       </form>
 
-      {error && (
-        <div
-          role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
-        >
-          {error}
-        </div>
-      )}
+      <ErrorBanner message={error} />
 
       {loading ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

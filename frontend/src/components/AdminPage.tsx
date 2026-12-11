@@ -3,6 +3,8 @@ import { type FormEvent, useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import type { EventItem } from '../types';
+import { formatCurrency, formatEventDateTime } from '../utils/formatters';
+import { ErrorBanner } from './ErrorBanner';
 
 interface AdminPageProps {
   onNotify: (message: string) => void;
@@ -143,14 +145,7 @@ export function AdminPage({ onNotify }: AdminPageProps) {
         </p>
       </div>
 
-      {error && (
-        <div
-          role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
-        >
-          {error}
-        </div>
-      )}
+      <ErrorBanner message={error} />
 
       <form
         onSubmit={handleSubmit}
@@ -348,12 +343,8 @@ export function AdminPage({ onNotify }: AdminPageProps) {
                   </div>
                   <h3 className="mt-1 font-bold text-white">{event.name}</h3>
                   <p className="text-xs text-slate-400">
-                    {event.venue} •{' '}
-                    {new Date(event.dateTime).toLocaleString(undefined, {
-                      dateStyle: 'medium',
-                      timeStyle: 'short'
-                    })}{' '}
-                    • ${event.ticketPrice.toFixed(2)} •{' '}
+                    {event.venue} • {formatEventDateTime(event.dateTime)} •{' '}
+                    {formatCurrency(event.ticketPrice)} •{' '}
                     <strong className="text-emerald-300">
                       {event.seatsAvailable} seats
                     </strong>

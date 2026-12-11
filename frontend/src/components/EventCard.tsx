@@ -1,5 +1,6 @@
 import { Calendar, MapPin, Tag, Users } from 'lucide-react';
 import type { EventItem } from '../types';
+import { formatCurrency, formatEventDateTime } from '../utils/formatters';
 
 interface EventCardProps {
   event: EventItem;
@@ -22,10 +23,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
     CATEGORY_STYLES[event.category.toLowerCase()] ||
     'bg-slate-700/40 text-slate-300 border-slate-600';
 
-  const formattedDate = new Date(event.dateTime).toLocaleString(undefined, {
-    dateStyle: 'medium',
-    timeStyle: 'short'
-  });
+  const formattedDate = formatEventDateTime(event.dateTime);
 
   const buttonLabel = hasStarted
     ? 'Event Started'
@@ -80,7 +78,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
         <div>
           <span className="block text-xs text-slate-400">Ticket Price</span>
           <span className="text-xl font-bold text-white">
-            ${event.ticketPrice.toFixed(2)}
+            {formatCurrency(event.ticketPrice)}
           </span>
         </div>
 

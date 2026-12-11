@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import type { BookingItem } from '../types';
+import { formatCurrency, formatEventDateTime } from '../utils/formatters';
+import { ErrorBanner } from './ErrorBanner';
 
 interface MyBookingsPageProps {
   onNotify: (message: string) => void;
@@ -63,14 +65,7 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
         </p>
       </div>
 
-      {error && (
-        <div
-          role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
-        >
-          {error}
-        </div>
-      )}
+      <ErrorBanner message={error} />
 
       {loading ? (
         <div className="space-y-3">
@@ -128,10 +123,7 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Calendar className="h-4 w-4 text-indigo-400" />
-                      {new Date(booking.eventDateTime).toLocaleString(undefined, {
-                        dateStyle: 'medium',
-                        timeStyle: 'short'
-                      })}
+                      {formatEventDateTime(booking.eventDateTime)}
                     </span>
                   </div>
                 </div>
@@ -142,7 +134,7 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
                       {booking.tickets} ticket{booking.tickets === 1 ? '' : 's'}
                     </p>
                     <p className="text-lg font-bold text-white">
-                      ${booking.totalPrice.toFixed(2)}
+                      {formatCurrency(booking.totalPrice)}
                     </p>
                   </div>
 
