@@ -39,9 +39,7 @@ export class BookingService {
         throw new NotFoundError('Event not found');
       }
 
-      if (new Date(event.dateTime) <= new Date()) {
-        throw new ValidationError('Cannot book tickets for a past or started event');
-      }
+      this.assertEventUpcoming(event, 'Cannot book tickets for a past or started event');
 
       if (tickets > event.seatsAvailable) {
         throw new ValidationError(
@@ -107,11 +105,10 @@ export class BookingService {
         throw new NotFoundError('Associated event not found');
       }
 
-      if (new Date(event.dateTime) <= new Date()) {
-        throw new ValidationError(
-          'Cannot cancel a booking after the event has already started'
-        );
-      }
+      this.assertEventUpcoming(
+        event,
+        'Cannot cancel a booking after the event has already started'
+      );
 
       const cancelled = this.bookingRepository.markCancelled(bookingId);
       if (!cancelled) {
@@ -131,5 +128,11 @@ export class BookingService {
         seatsAvailable: updatedEvent.seatsAvailable
       };
     });
+  }
+
+  private assertEventUpcoming(event: EventRecord, message: string): void {
+    if (new Date(event.dateTime) <= new Date()) {
+      throw new ValidationError(message);
+    }
   }
 }
