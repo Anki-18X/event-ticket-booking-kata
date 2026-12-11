@@ -197,4 +197,18 @@ export class EventRepository {
     const result = stmt.run(id);
     return Number(result.changes) > 0;
   }
+
+  adjustSeats(id: number, delta: number): EventRecord | null {
+    const updatedAt = new Date().toISOString();
+    const stmt = this.db.prepare(`
+      UPDATE events
+      SET seats_available = seats_available + ?, updated_at = ?
+      WHERE id = ? AND (seats_available + ?) >= 0
+    `);
+    const result = stmt.run(delta, updatedAt, id, delta);
+    if (result.changes === 0) {
+      return null;
+    }
+    return this.findById(id);
+  }
 }

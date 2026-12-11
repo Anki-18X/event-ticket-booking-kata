@@ -5,11 +5,14 @@ import { env } from './config/env';
 import { createDatabase } from './db/database';
 import { createAuthMiddleware } from './middleware/authMiddleware';
 import { errorHandler } from './middleware/errorMiddleware';
+import { BookingRepository } from './repositories/bookingRepository';
 import { EventRepository } from './repositories/eventRepository';
 import { UserRepository } from './repositories/userRepository';
 import { createAuthRouter } from './routes/authRoutes';
+import { createBookingRouter } from './routes/bookingRoutes';
 import { createEventRouter } from './routes/eventRoutes';
 import { AuthService } from './services/authService';
+import { BookingService } from './services/bookingService';
 import { EventService } from './services/eventService';
 
 export interface AppInstance {
@@ -24,9 +27,11 @@ export function createApp(dbPath: string = env.dbPath): AppInstance {
   const db = createDatabase(dbPath);
   const userRepository = new UserRepository(db);
   const eventRepository = new EventRepository(db);
+  const bookingRepository = new BookingRepository(db);
 
   const authService = new AuthService(userRepository, env.jwtSecret);
   const eventService = new EventService(eventRepository);
+  const bookingService = new BookingService(bookingRepository, eventRepository);
   const authenticate = createAuthMiddleware(env.jwtSecret);
 
   const app = express();
@@ -38,7 +43,11 @@ export function createApp(dbPath: string = env.dbPath): AppInstance {
   });
 
   app.use('/api/auth', createAuthRouter(authService));
-  app.use('/api/events', createEventRouter(eventService, authenticate));
+  app.use(
+    '/api/events',
+    createEventRouter(eventService, bookingService, authenticate)
+  );
+  app.use('/api/bookings', createBookingRouter(bookingService, authenticate));
   app.use(errorHandler);
 
   return { app, db };
